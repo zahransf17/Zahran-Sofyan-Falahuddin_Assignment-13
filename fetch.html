@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>Fetch API</title>
+  </head>
+
+  <body class="w-screen h-screen flex flex-col justify-between">
+    <!-- Navbar -->
+    <nav class="bg-green-400 p-5 flex justify-between items-center">
+      <h1 id="nav-title" class="text-2xl text-white font-bold">Post Content</h1>
+
+      <div class="flex gap-6 font-semibold">
+        <a id="navDummy" href="index.html" class="transition-all duration-300">
+          Dummy Data
+        </a>
+        <a id="navFetch" href="fetch.html" class="transition-all duration-300">
+          Fetch API
+        </a>
+      </div>
+    </nav>
+
+    <!-- Content -->
+    <main
+      class="w-screen h-screen overflow-auto flex flex-col justify-start items-center gap-10 p-4 md:px-[10%] xl:py-10 xl:px-[20%]"
+    >
+      <!-- Form -->
+      <form
+        id="postForm"
+        class="bg-green-400 px-4 py-4 rounded flex flex-col justify-center items-center w-full gap-4"
+      >
+        <h2 id="formTitle" class="text-white text-xl font-bold">Tambah Post</h2>
+
+        <!-- simpan id saat edit -->
+        <input type="hidden" id="postId" />
+
+        <div class="text-white w-full flex flex-col">
+          <label for="title">Title</label>
+          <input
+            type="text"
+            placeholder="title"
+            name="title"
+            id="title"
+            class="px-2 py-1 border border-white rounded text-white bg-transparent"
+            required
+          />
+        </div>
+
+        <div class="text-white w-full flex flex-col">
+          <label for="body">Description</label>
+          <textarea
+            type="text"
+            placeholder="description"
+            name="body"
+            id="body"
+            class="px-2 py-1 border border-white rounded text-white bg-transparent"
+            required
+          ></textarea>
+        </div>
+
+        <button
+          id="submitBtn"
+          type="submit"
+          class="bg-white py-2 px-8 rounded text-green-400 cursor-pointer font-bold"
+        >
+          Save
+        </button>
+      </form>
+
+      <!-- List Post -->
+      <section id="postList" class="w-full flex flex-col gap-4">
+        <!-- Data dari API akan tampil di sini -->
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-green-400 p-2 flex justify-center">
+      <p class="text-sm text-white">v.x.x.x © Copyright 2026 VO</p>
+    </footer>
+
+    <!-- JS -->
+  </body>
+</html>
